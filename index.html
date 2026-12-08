@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Puntadas · Bordados a mano</title>
+<meta name="description" content="Neceseres, cartucheras y bastidores bordados a mano en lino.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lino:#E9DFD2; --crudo:#F6F0E7; --ciruela:#4E3A5A; --ciruela-2:#6E5A78;
+  --lavanda:#9A86BD; --lavanda-osc:#6F5B93; --salvia:#7C8A69; --nogal:#7A5638;
+  --tinta:#2E2433; --suave:#5F5466;
+  --serif:"Libre Caslon Text", Georgia, serif;
+  --display:"Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --sans:"Work Sans", system-ui, sans-serif;
+  --script:"Great Vibes", cursive;
+  --mx:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--lino); color:var(--tinta); font-family:var(--sans); font-size:17px; line-height:1.6;
+  overflow-x:hidden; position:relative;
+}
+/* linen weave */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.9; will-change:transform;
+  background:
+    repeating-linear-gradient(0deg, rgba(78,58,90,.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(122,86,56,.04) 0 1px, transparent 1px 4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px dashed var(--ciruela);outline-offset:4px;border-radius:4px}
+
+/* ---------- thread layer ---------- */
+#stitch-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#needle-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+main,header,footer{position:relative;z-index:2}
+
+/* ---------- header ---------- */
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--mx);
+}
+.top .mark{display:flex;align-items:center;gap:12px;text-decoration:none;padding:4px 18px 4px 4px;border-radius:999px;
+  background:rgba(246,240,231,.94)}
+.top .mark svg{width:46px;height:46px}
+.top .mark span{font-family:var(--serif);font-size:19px;color:var(--ciruela);line-height:1}
+.top nav{display:flex;gap:6px;background:rgba(246,240,231,.94);
+  padding:6px;border-radius:999px;border:1px dashed rgba(78,58,90,.35)}
+.top nav a{font-size:14px;font-weight:500;text-decoration:none;padding:8px 14px;border-radius:999px;color:var(--ciruela);transition:background .25s}
+.top nav a:hover{background:rgba(154,134,189,.22)}
+@media (max-width:720px){.top nav a:not(.cta-nav){display:none}.top .mark span{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;
+  padding:120px var(--mx) 60px;gap:24px;max-width:1440px;margin:0 auto}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,8.4vw,132px);line-height:.95;letter-spacing:-.02em;color:var(--ciruela)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line > span{display:inline-block}
+.hero p.lead{max-width:34ch;margin-top:28px;font-family:var(--serif);font-size:clamp(18px,1.6vw,22px);line-height:1.6;color:var(--suave)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--sans);text-decoration:none;cursor:pointer;
+  padding:16px 24px;border-radius:999px;border:0;background:var(--ciruela);color:var(--crudo);position:relative;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), background .3s;
+}
+.btn::after{content:"";position:absolute;inset:4px;border-radius:inherit;border:1px dashed rgba(246,240,231,.55);pointer-events:none}
+.btn:hover{transform:translateY(-2px);background:var(--lavanda-osc)}
+.btn.ghost{background:transparent;color:var(--ciruela);box-shadow:inset 0 0 0 1.5px var(--ciruela)}
+.btn.ghost::after{border-color:rgba(78,58,90,.4)}
+.btn.ghost:hover{background:rgba(154,134,189,.18)}
+.hint{margin-top:56px;font-size:14px;color:var(--suave);display:flex;align-items:center;gap:10px}
+.hint i{display:inline-block;width:38px;border-top:2px dashed var(--lavanda)}
+.sprig{width:100%;max-width:460px;max-height:80svh;justify-self:center;overflow:visible;will-change:transform}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:110px}
+  .sprig{max-width:290px;order:-1;margin-bottom:-10px}
+  .hint{margin-top:32px}
+}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--mx)}
+h2{font-family:var(--display);font-weight:400;color:var(--ciruela);font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.015em}
+.sub{font-family:var(--serif);color:var(--suave);font-size:19px;max-width:42ch;margin-top:18px}
+
+/* about */
+.about{padding:clamp(100px,14vw,200px) 0 clamp(40px,5vw,80px)}
+.about .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:center}
+.about figure{position:relative}
+.about figure .photo{border-radius:50%;aspect-ratio:1;overflow:hidden;position:relative;
+  box-shadow:0 0 0 14px #9c7350, 0 0 0 16px #6a4a30, 0 30px 60px -20px rgba(46,36,51,.45)}
+.about figure .photo img{width:100%;height:100%;object-fit:cover}
+.about figure .screw{position:absolute;top:-34px;left:50%;width:34px;height:30px;transform:translateX(-50%);
+  background:linear-gradient(90deg,#b8b0a6,#efe9e1 45%,#8d857c);border-radius:6px 6px 3px 3px;box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.about blockquote{font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);line-height:1.35;color:var(--ciruela)}
+.about p{margin-top:22px;color:var(--suave);max-width:46ch}
+@media (max-width:860px){.about .grid{grid-template-columns:1fr}.about figure{max-width:360px;margin:0 auto}}
+
+/* collection (horizontal) */
+.coleccion{padding-top:40px}
+.col-pin{height:100svh;display:flex;align-items:center;overflow:hidden}
+.col-track{display:flex;align-items:center;gap:clamp(40px,6vw,96px);padding:0 var(--mx);will-change:transform}
+.col-intro{flex:0 0 min(440px,80vw)}
+.col-intro .count{margin-top:26px;font-family:var(--serif);color:var(--suave)}
+.card{flex:0 0 auto;width:clamp(260px,26vw,360px);position:relative}
+.card .frame{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--crudo);
+  box-shadow:0 24px 50px -22px rgba(46,36,51,.5)}
+.card .frame::after{content:"";position:absolute;inset:10px;border-radius:14px;border:2px dashed rgba(246,240,231,.85);pointer-events:none;
+  transition:inset .5s cubic-bezier(.2,.8,.2,1)}
+.card.hoop .frame{border-radius:50%;aspect-ratio:1;box-shadow:0 0 0 12px #9c7350,0 0 0 14px #6a4a30,0 28px 50px -20px rgba(46,36,51,.5)}
+.card.hoop .frame::after{border-radius:50%}
+.card.hoop.oval .frame{aspect-ratio:4/5}
+.card .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .frame img{transform:scale(1.04)}
+.card:hover .frame::after{inset:16px}
+.card .loupe{position:absolute;left:0;top:0;width:140px;height:140px;border-radius:50%;pointer-events:none;z-index:3;
+  background-repeat:no-repeat;background-color:var(--crudo);opacity:0;transition:opacity .3s;
+  box-shadow:0 0 0 5px #9c7350,0 0 0 6px #6a4a30,0 16px 30px -10px rgba(0,0,0,.5)}
+.card .frame:hover .loupe{opacity:1}
+.card .tag{position:absolute;right:-10px;bottom:22%;background:linear-gradient(160deg,#b07e52,#8b5d39);color:#f7e8d6;
+  font-family:var(--script);font-size:26px;line-height:1;padding:10px 18px 12px;border-radius:4px;transform:rotate(-4deg);
+  box-shadow:0 8px 16px -8px rgba(0,0,0,.5);outline:1px dashed rgba(247,232,214,.6);outline-offset:-5px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--ciruela);margin-top:26px}
+.card p{color:var(--suave);font-size:15.5px;margin-top:6px;max-width:32ch}
+.card .ask{display:inline-block;margin-top:14px;font-weight:500;font-size:14.5px;color:var(--ciruela);text-decoration:none;
+  border-bottom:2px dashed var(--lavanda);padding-bottom:2px}
+.card .ask:hover{color:var(--lavanda-osc)}
+.card.hoop .screw{position:absolute;top:-28px;left:50%;width:26px;height:24px;transform:translateX(-50%);z-index:2;
+  background:linear-gradient(90deg,#b8b0a6,#efe9e1 45%,#8d857c);border-radius:5px 5px 2px 2px}
+@media (max-width:860px){
+  .col-pin{height:auto;display:block;padding:20px 0 40px}
+  .col-track{flex-direction:column;align-items:stretch;gap:70px}
+  .card{width:min(100%,360px);margin:0 auto}
+  .col-intro{flex:none}
+}
+
+/* process */
+.proceso{padding:clamp(120px,14vw,200px) 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:72px;list-style:none;counter-reset:s}
+.steps li{position:relative;padding-top:24px}
+.steps svg{width:100%;height:150px;overflow:visible;display:block;margin-bottom:22px}
+.steps .n{font-family:var(--display);font-size:22px;color:var(--lavanda-osc)}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ciruela);margin-top:4px}
+.steps p{color:var(--suave);margin-top:8px;max-width:30ch}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:56px}}
+
+/* personaliza */
+.perso{padding:clamp(80px,10vw,140px) 0 clamp(120px,14vw,200px)}
+.loom{margin-top:56px;position:relative;background:var(--crudo);border-radius:28px;padding:clamp(24px,4vw,48px);
+  box-shadow:0 30px 70px -40px rgba(46,36,51,.55)}
+.loom::before{content:"";position:absolute;inset:12px;border:2px dashed rgba(154,134,189,.5);border-radius:20px;pointer-events:none}
+.loom form{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.loom label{position:absolute;left:-9999px}
+.loom input{flex:1 1 220px;font:400 22px var(--serif);color:var(--ciruela);background:transparent;border:0;border-bottom:2px solid var(--ciruela-2);
+  padding:10px 4px;min-width:0}
+.loom input:focus{outline:none;border-bottom-color:var(--lavanda)}
+#name-svg{width:100%;height:clamp(160px,24vw,280px);display:block;margin-top:24px;overflow:visible}
+.swatches{display:flex;gap:10px;align-items:center;margin-top:12px;position:relative;z-index:1}
+.swatches span{font-size:14px;color:var(--suave);margin-right:4px}
+.swatches button{width:30px;height:30px;border-radius:50%;border:2px solid var(--crudo);box-shadow:0 0 0 1.5px rgba(46,36,51,.25);cursor:pointer;
+  background:var(--c);transition:transform .2s}
+.swatches button[aria-pressed="true"]{transform:scale(1.18);box-shadow:0 0 0 2px var(--ciruela)}
+
+/* footer */
+footer{padding:120px var(--mx) 48px;text-align:center}
+footer .big{width:min(300px,70vw);margin:0 auto}
+footer h2{margin-top:32px}
+footer .actions{justify-content:center}
+footer small{display:block;margin-top:80px;color:var(--suave);font-size:13.5px}
+
+@media (prefers-reduced-motion:reduce){
+  #needle-canvas{display:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- running stitch that joins every section: painted on a fixed canvas, only the visible part -->
+<canvas id="stitch-canvas" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true"><path id="probe-path" d="M0 0"/></svg>
+<canvas id="needle-canvas" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#inicio" aria-label="Entre Puntadas, inicio">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="#EDE3D7" stroke="#6E5A78" stroke-width="4"/>
+      <path d="M34 74 C40 60 46 46 60 26" fill="none" stroke="#7C8A69" stroke-width="2.4" stroke-linecap="round"/>
+      <g fill="#9A86BD" stroke="#6F5B93" stroke-width=".8">
+        <ellipse cx="58" cy="30" rx="4" ry="2.4" transform="rotate(-50 58 30)"/><ellipse cx="54" cy="36" rx="4" ry="2.4" transform="rotate(20 54 36)"/>
+        <ellipse cx="52" cy="40" rx="4" ry="2.4" transform="rotate(-60 52 40)"/><ellipse cx="48" cy="46" rx="4" ry="2.4" transform="rotate(15 48 46)"/>
+        <ellipse cx="46" cy="51" rx="4" ry="2.4" transform="rotate(-55 46 51)"/>
+      </g>
+      <path d="M30 80 q12 -8 24 0 t24 0" fill="none" stroke="#6E5A78" stroke-width="1.6" stroke-dasharray="4 3"/>
+    </svg>
+    <span>entre puntadas</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#coleccion">Colección</a>
+    <a href="#proceso">Cómo se hace</a>
+    <a href="#personaliza">Personalizados</a>
+    <a class="cta-nav" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio" data-stitch>
+    <div>
+      <h1 aria-label="Bordado a mano, puntada a puntada.">
+        <span class="line"><span>Bordado</span></span>
+        <span class="line"><span>a mano,</span></span>
+        <span class="line"><span>puntada a</span></span>
+        <span class="line"><span>puntada.</span></span>
+      </h1>
+      <p class="lead">Neceseres, cartucheras y bastidores en lino, con flores que se bordan una por una.</p>
+      <div class="actions">
+        <a class="btn" href="#coleccion">Ver la colección</a>
+        <a class="btn ghost" href="#personaliza">Encargar uno personalizado</a>
+      </div>
+      <p class="hint"><i></i>Bajá despacio: la aguja va adelante.</p>
+    </div>
+    <svg class="sprig" id="sprig" viewBox="0 0 400 596" aria-hidden="true">
+      <defs>
+        <pattern id="satin" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="5" height="5" fill="#9A86BD"/><rect width="2.2" height="5" fill="#B3A2D2"/>
+        </pattern>
+        <pattern id="satin-2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+          <rect width="5" height="5" fill="#7E69A6"/><rect width="2" height="5" fill="#9A86BD"/>
+        </pattern>
+        <pattern id="satin-leaf" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(60)">
+          <rect width="5" height="5" fill="#7C8A69"/><rect width="2" height="5" fill="#98A586"/>
+        </pattern>
+        <!-- satin stitch: parallel threads with a lit crown and a dark gap between them -->
+        <pattern id="satin-word" width="3.2" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(62)">
+          <rect width="3.2" height="10" fill="#6A5480"/>
+          <rect x=".5" width="1.3" height="10" fill="#8F7AAB"/>
+          <rect x=".9" width=".45" height="10" fill="#B7A6CF"/>
+          <rect x="2.75" width=".45" height="10" fill="#3F2E4A"/>
+        </pattern>
+        <!-- raised thread: fibre noise, specular bevel and a soft shadow on the linen -->
+        <filter id="thread-relief" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="bump"/>
+          <feSpecularLighting in="bump" surfaceScale="4" specularConstant=".9" specularExponent="22" lighting-color="#fff6ff" result="spec">
+            <fePointLight x="60" y="380" z="260"/>
+          </feSpecularLighting>
+          <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+          <feOffset in="SourceAlpha" dx="1.4" dy="2.2" result="off"/>
+          <feGaussianBlur in="off" stdDeviation="1.4" result="offBlur"/>
+          <feFlood flood-color="#2E2433" flood-opacity=".38"/>
+          <feComposite in2="offBlur" operator="in" result="shadow"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="specIn"/></feMerge>
+        </filter>
+        <clipPath id="word-clip"><rect id="word-wipe" x="0" y="0" width="0" height="0"/></clipPath>
+        <!-- reveals each stitched line exactly where the needle has passed -->
+        <mask id="sprig-mask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="620">
+          <g id="sprig-mask-g" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"></g>
+        </mask>
+      </defs>
+      <circle cx="200" cy="270" r="196" fill="none" stroke="rgba(110,90,120,.28)" stroke-width="2" stroke-dasharray="3 9"/>
+      <g id="stems" mask="url(#sprig-mask)" fill="none" stroke="#6F7D5C" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="11 4">
+        <path d="M170 470 C176 380 196 280 266 110"/>
+        <path d="M176 440 C170 360 150 270 108 160"/>
+        <path d="M180 455 C210 380 260 320 330 250"/>
+      </g>
+      <g id="leaves"></g>
+      <g id="buds"></g>
+      <path id="bow" mask="url(#sprig-mask)" d="M120 488 C150 470 182 470 186 486 C190 502 150 506 158 488 C166 470 230 470 262 492" fill="none" stroke="#6E5A78" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 5"/>
+      <g clip-path="url(#word-clip)">
+        <text id="word-text" x="200" y="572" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="70"
+          fill="url(#satin-word)" stroke="#3F2E4A" stroke-width="1.3" stroke-dasharray="2.6 1.6" stroke-linejoin="round"
+          filter="url(#thread-relief)">entre puntadas</text>
+      </g>
+      <!-- invisible route the needle follows while stitching the word -->
+      <path id="word-route" d="M0 0" fill="none" stroke="none"/>
+    </svg>
+  </section>
+
+  <section class="about" id="taller" data-stitch>
+    <div class="wrap grid">
+      <figure>
+        <div class="screw" aria-hidden="true"></div>
+        <div class="photo"><img src="assets/gen/taller-manos.jpg" alt="Manos bordando una rama de lavanda en un bastidor" onerror="this.src='assets/img/bastidor-virgen.jpg'"></div>
+      </figure>
+      <div>
+        <blockquote>Cada pieza se dibuja, se borda y se cose a mano. No hay dos iguales, y está bien que así sea.</blockquote>
+        <p>Entre Puntadas es un taller chico. Trabajamos con lino, lona cruda e hilos de algodón, y elegimos flores que se puedan bordar con calma: lavanda, margaritas, nomeolvides.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="coleccion" id="coleccion" data-stitch>
+    <div class="col-pin">
+      <div class="col-track" id="track">
+        <div class="col-intro">
+          <h2>Lo que sale del bastidor</h2>
+          <p class="sub">Piezas de muestra. Cada una se puede pedir en otro color de tela o de hilo.</p>
+          <p class="count" id="count"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proceso" id="proceso" data-stitch>
+    <div class="wrap">
+      <h2>Cómo nace una pieza</h2>
+      <ol class="steps">
+        <li data-step="back">
+          <svg viewBox="0 0 300 150"><path class="draw" d="M10 110 C60 30 120 30 150 80 S250 130 290 40" fill="none" stroke="#6F5B93" stroke-width="4" stroke-linecap="round"/></svg>
+          <span class="n">1</span>
+          <h3>Elegís el diseño</h3>
+          <p>De la colección o uno propio: un nombre, una fecha, la flor que te gusta.</p>
+        </li>
+        <li data-step="knots">
+          <svg viewBox="0 0 300 150"><g class="knots"></g></svg>
+          <span class="n">2</span>
+          <h3>Lo bordamos a mano</h3>
+          <p>Puntada atrás, nudos franceses, relleno satinado. Sin máquina.</p>
+        </li>
+        <li data-step="daisy">
+          <svg viewBox="0 0 300 150"><g class="daisy" transform="translate(150 75)"></g></svg>
+          <span class="n">3</span>
+          <h3>Te lo enviamos</h3>
+          <p>Envuelto y listo para regalar, o para quedártelo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="perso" id="personaliza" data-stitch>
+    <div class="wrap">
+      <h2>Bordá tu nombre</h2>
+      <p class="sub">Escribí un nombre y miralo bordarse. Así quedaría en un bastidor o un neceser.</p>
+      <div class="loom">
+        <form id="name-form">
+          <label for="name-in">Nombre para bordar</label>
+          <input id="name-in" maxlength="14" value="Lola" autocomplete="off">
+          <button class="btn" type="submit">Bordar</button>
+        </form>
+        <div class="swatches" role="group" aria-label="Color del hilo">
+          <span>Hilo</span>
+          <button type="button" style="--c:#8C77B4" data-c="#8C77B4" aria-label="Lavanda" aria-pressed="true"></button>
+          <button type="button" style="--c:#6E5A78" data-c="#6E5A78" aria-label="Ciruela" aria-pressed="false"></button>
+          <button type="button" style="--c:#7C8A69" data-c="#7C8A69" aria-label="Salvia" aria-pressed="false"></button>
+          <button type="button" style="--c:#B07E52" data-c="#B07E52" aria-label="Caramelo" aria-pressed="false"></button>
+        </div>
+        <svg id="name-svg" viewBox="0 0 1000 260" aria-label="Vista previa del nombre bordado" role="img">
+          <defs><clipPath id="wipe"><rect id="wipe-rect" x="0" y="0" width="0" height="260"/></clipPath></defs>
+          <text id="name-ghost" x="500" y="190" text-anchor="middle" font-family="Great Vibes" font-size="190" fill="none" stroke="rgba(110,90,120,.18)" stroke-width="1.2" stroke-dasharray="3 6">Lola</text>
+          <g clip-path="url(#wipe)">
+            <text id="name-fill" x="500" y="190" text-anchor="middle" font-family="Great Vibes" font-size="190" fill="#8C77B4" opacity=".16">Lola</text>
+            <text id="name-text" x="500" y="190" text-anchor="middle" font-family="Great Vibes" font-size="190" fill="none" stroke="#8C77B4" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="9 5">Lola</text>
+          </g>
+          <g id="mini-needle" opacity="0"><line x1="0" y1="-70" x2="0" y2="30" stroke="#A8A29A" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="-58" rx="1.6" ry="6" fill="#F6F0E7"/></g>
+        </svg>
+        <div class="actions"><a class="btn" id="order-name" href="#contacto">Pedir este bordado</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto" data-stitch>
+  <svg class="big" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="47" fill="#EDE3D7" stroke="#6E5A78" stroke-width="2.4"/>
+    <path d="M22 60 C30 44 38 30 52 16" fill="none" stroke="#7C8A69" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="#9A86BD" stroke="#6F5B93" stroke-width=".5">
+      <ellipse cx="50" cy="19" rx="2.6" ry="1.5" transform="rotate(-50 50 19)"/><ellipse cx="47" cy="23" rx="2.6" ry="1.5" transform="rotate(20 47 23)"/>
+      <ellipse cx="45" cy="26" rx="2.6" ry="1.5" transform="rotate(-60 45 26)"/><ellipse cx="42" cy="30" rx="2.6" ry="1.5" transform="rotate(15 42 30)"/>
+      <ellipse cx="40" cy="34" rx="2.6" ry="1.5" transform="rotate(-55 40 34)"/><ellipse cx="38" cy="38" rx="2.6" ry="1.5" transform="rotate(20 38 38)"/>
+    </g>
+    <text x="58" y="56" text-anchor="middle" font-family="Libre Caslon Text" font-size="12" fill="#2E2433">entre</text>
+    <text x="56" y="69" text-anchor="middle" font-family="Libre Caslon Text" font-size="12" fill="#2E2433">puntadas</text>
+    <path d="M30 80 C38 74 46 74 48 80 C50 86 40 86 44 80 C48 74 62 76 70 82" fill="none" stroke="#6E5A78" stroke-width="1" stroke-dasharray="2.5 2"/>
+  </svg>
+  <h2>¿Te bordamos algo?</h2>
+  <p class="sub" style="margin-left:auto;margin-right:auto">Escribinos con la idea, la tela y los colores. Te respondemos con una propuesta.</p>
+  <!-- Placeholder links: replace with the real WhatsApp number and Instagram handle -->
+  <div class="actions">
+    <a class="btn" href="#" id="wa">Escribir por WhatsApp</a>
+    <a class="btn ghost" href="#">Ver Instagram</a>
+  </div>
+  <small>Entre Puntadas · Hecho a mano en Argentina · Fotos de muestra</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- products ---------------- */
+const products = [
+  { img:'assets/img/neceser-flores.jpg', name:'Neceser Jardín', tag:'Jardín', desc:'Lona cruda con flores en relleno satinado y cierre dorado.' },
+  { img:'assets/gen/bastidor-nombre.jpg', name:'Bastidor con nombre', tag:'Lola', desc:'Bastidor redondo de madera con nombre y corona de lavanda.', hoop:true },
+  { img:'assets/img/cartucheras.jpg', name:'Cartucheras de lino', tag:'Lino', desc:'Cinco tonos de lino, margaritas y flores silvestres.' },
+  { img:'assets/gen/neceser-lavanda.jpg', name:'Neceser Lavanda', tag:'Lavanda', desc:'Lino crudo con ramitas de lavanda bordadas a mano.' },
+  { img:'assets/img/bastidor-virgen.jpg', name:'Bastidor Virgen', tag:'Virgen', desc:'Bastidor ovalado, halo de nudos franceses y moño de puntilla.', hoop:true, oval:true },
+  { img:'assets/gen/cartuchera-margaritas.jpg', name:'Cartuchera Caramelo', tag:'Caramelo', desc:'Lino color caramelo con margaritas blancas.' },
+  { img:'assets/gen/tote-bordado.jpg', name:'Tote de lino', tag:'Tote', desc:'Bolsa de lino natural con un ramo de lavanda grande.' },
+];
+const track = document.getElementById('track');
+const waMsg = n => `#contacto`; // placeholder until the real WhatsApp number exists
+products.forEach(p => {
+  const el = document.createElement('article');
+  el.className = 'card' + (p.hoop ? ' hoop' : '') + (p.oval ? ' oval' : '');
+  el.innerHTML = `${p.hoop ? '<div class="screw" aria-hidden="true"></div>' : ''}
+    <div class="frame"><img src="${p.img}" alt="${p.name}" loading="eager"></div>
+    <span class="tag" aria-hidden="true">${p.tag}</span>
+    <h3>${p.name}</h3><p>${p.desc}</p>
+    <a class="ask" href="${waMsg(p.name)}">Consultar por esta pieza</a>`;
+  el.querySelector('img').addEventListener('error', () => { el.remove(); updateCount(); ScrollTrigger.refresh(); });
+  track.appendChild(el);
+});
+function updateCount(){
+  const n = track.querySelectorAll('.card').length;
+  document.getElementById('count').textContent = `${n} piezas de muestra · deslizá →`;
+}
+updateCount();
+
+/* ---------------- hero sprig (generated buds) ---------------- */
+const NS = 'http://www.w3.org/2000/svg';
+const stems = [...document.querySelectorAll('#stems path')];
+const budsG = document.getElementById('buds'), leavesG = document.getElementById('leaves');
+stems.forEach((s, si) => {
+  const L = s.getTotalLength();
+  const count = [16, 12, 11][si];
+  for (let i = 0; i < count; i++) {
+    const t = 1 - (i / count) * 0.55;
+    const p = s.getPointAtLength(L * t), q = s.getPointAtLength(Math.max(0, L * t - 2));
+    const ang = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+    for (const side of [-1, 1]) {
+      if (i > count - 3 && side === 1) continue;
+      const e = document.createElementNS(NS, 'ellipse');
+      const size = 1 - i / count * 0.35;
+      e.setAttribute('rx', 11 * size); e.setAttribute('ry', 6 * size);
+      e.setAttribute('fill', side < 0 ? 'url(#satin)' : 'url(#satin-2)');
+      e.setAttribute('stroke', '#5E4A80'); e.setAttribute('stroke-width', '1');
+      e.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang + side * 38}) translate(${side * 3} 0)`);
+      e.dataset.seg = si; e.dataset.t = t.toFixed(4);
+      budsG.appendChild(e);
+    }
+  }
+  // leaves near the base
+  for (let k = 0; k < 2; k++) {
+    const p = s.getPointAtLength(L * (0.14 + k * 0.1)), q = s.getPointAtLength(L * (0.14 + k * 0.1) - 2);
+    const ang = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI;
+    const leaf = document.createElementNS(NS, 'path');
+    leaf.setAttribute('d', 'M0 0 C8 -9 30 -9 40 0 C30 9 8 9 0 0Z');
+    leaf.setAttribute('fill', 'url(#satin-leaf)'); leaf.setAttribute('stroke', '#5E6B4E'); leaf.setAttribute('stroke-width', '1');
+    leaf.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang + (k ? 50 : -50)})`);
+    leaf.dataset.seg = si; leaf.dataset.t = (0.14 + k * 0.1).toFixed(4);
+    leavesG.appendChild(leaf);
+  }
+});
+
+/* ---------------- loupe: see the stitches up close ---------------- */
+if (matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.card .frame').forEach(fr => {
+    const img = fr.querySelector('img');
+    const lens = document.createElement('div');
+    lens.className = 'loupe'; lens.setAttribute('aria-hidden', 'true');
+    fr.appendChild(lens);
+    fr.addEventListener('pointermove', e => {
+      const r = fr.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, z = 2.6;
+      lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+      // match object-fit: cover so the loupe shows exactly what is under the cursor
+      const s = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const dw = img.naturalWidth * s, dh = img.naturalHeight * s, ox = (r.width - dw) / 2, oy = (r.height - dh) / 2;
+      lens.style.backgroundSize = `${dw * z}px ${dh * z}px`;
+      lens.style.backgroundPosition = `${70 - (x - ox) * z}px ${70 - (y - oy) * z}px`;
+      lens.style.transform = `translate(${x - 70}px, ${y - 70}px) scale(1)`;
+    });
+  });
+}
+
+/* ---------------- process stitches ---------------- */
+const knots = document.querySelector('.knots');
+for (let i = 0; i < 26; i++) {
+  const a = i / 26 * Math.PI * 2, r = 46 + (i % 2) * 6;
+  const c = document.createElementNS(NS, 'circle');
+  c.setAttribute('cx', 150 + Math.cos(a) * r * 1.5); c.setAttribute('cy', 75 + Math.sin(a) * r);
+  c.setAttribute('r', 5.2); c.setAttribute('fill', i % 3 ? '#C9A25E' : '#9A86BD'); c.setAttribute('stroke', 'rgba(46,36,51,.35)');
+  knots.appendChild(c);
+}
+const daisy = document.querySelector('.daisy');
+for (let i = 0; i < 9; i++) {
+  const pe = document.createElementNS(NS, 'path');
+  pe.setAttribute('d', 'M0 -10 C14 -26 14 -52 0 -62 C-14 -52 -14 -26 0 -10');
+  pe.setAttribute('fill', 'none'); pe.setAttribute('stroke', '#7C8A69'); pe.setAttribute('stroke-width', '3.4'); pe.setAttribute('stroke-linecap', 'round');
+  pe.setAttribute('transform', `rotate(${i * 40})`); pe.classList.add('draw');
+  daisy.appendChild(pe);
+}
+const center = document.createElementNS(NS, 'circle');
+center.setAttribute('r', 8); center.setAttribute('fill', '#C9A25E'); center.classList.add('pop'); daisy.appendChild(center);
+
+function prepDraw(el){ const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L; return L; }
+
+/* ---------------- smooth scroll ---------------- */
+let lenis = null;
+if (!reduce) {
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  window.lenis = lenis;
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = document.querySelector(id); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { offset: -20, duration: 1.6 });
+  }));
+}
+
+/* ---------------- intro timeline ---------------- */
+const intro = gsap.timeline({ delay: .2 });
+if (!reduce) {
+  intro.from('.hero h1 .line > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: .09 })
+       .from('.hero .lead, .hero .actions, .hero .hint', { y: 24, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1 }, .6)
+       .from('.top', { y: -30, opacity: 0, duration: .8, ease: 'power3.out' }, .3);
+  // sprig sways with the scroll
+  gsap.to('#sprig', { rotate: -6, yPercent: 10, transformOrigin: '45% 95%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+}
+
+/* ---------------- hero embroidery: the needle stitches the logo sprig ---------------- */
+const bowPath = document.getElementById('bow');
+const wordText = document.getElementById('word-text'), wordRoute = document.getElementById('word-route'), wordWipe = document.getElementById('word-wipe');
+let wordBox = { x: 0, y: 0, width: 0, height: 0 };
+// the needle zigzags over the letters while a wipe reveals the satin-stitched word
+function buildWordRoute(){
+  wordBox = wordText.getBBox();
+  const b = wordBox, mid = b.y + b.height * .55, amp = b.height * .26, step = 4;
+  let d = `M${b.x.toFixed(1)} ${mid.toFixed(1)}`;
+  for (let x = b.x + step; x <= b.x + b.width; x += step) d += ` L${x.toFixed(1)} ${(mid + amp * Math.sin((x - b.x) / 30 * Math.PI * 2)).toFixed(1)}`;
+  wordRoute.setAttribute('d', d);
+  wordWipe.setAttribute('x', b.x - 6); wordWipe.setAttribute('y', b.y - 12); wordWipe.setAttribute('height', b.height + 24);
+  wordWipe.setAttribute('width', reduce ? b.width + 12 : 0);
+}
+buildWordRoute();
+const segs = [...stems, bowPath, wordRoute];            // stitched in this order
+const segLen = segs.map(p => p.getTotalLength());
+// sample every sprig segment once (SVG user space); per frame we only interpolate
+const SEG_STEP = 1.5;
+let SEGP = [];
+function sampleSegs(){
+  SEGP = segs.map((p, i) => {
+    const L = segLen[i] = p.getTotalLength(), n = Math.floor(L / SEG_STEP) + 2, a = new Float32Array(n * 2);
+    for (let k = 0; k < n; k++) { const q = p.getPointAtLength(Math.min(L, k * SEG_STEP)); a[2 * k] = q.x; a[2 * k + 1] = q.y; }
+    return a;
+  });
+}
+sampleSegs();
+let CTM = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+function readSprigCTM(){ const m = bowPath.getScreenCTM(); if (m) CTM = m; } // one DOM read per frame
+document.fonts.ready.then(() => { buildWordRoute(); sampleSegs(); ScrollTrigger.refresh(); });
+const maskG = document.getElementById('sprig-mask-g');
+const segMasks = segs.map((p, i) => {
+  if (p === wordRoute) return null;
+  const m = document.createElementNS(NS, 'path');
+  m.setAttribute('d', p.getAttribute('d'));
+  m.style.strokeDasharray = `${segLen[i]} ${segLen[i]}`;
+  m.style.strokeDashoffset = reduce ? 0 : segLen[i];
+  maskG.appendChild(m); return m;
+});
+const blooms = [...budsG.children, ...leavesG.children];
+// shared embroidery state, read by the needle every frame
+const ip = { active: !reduce, seg: 0, t: 0, jump: 0, jumping: false, handoff: 0 };
+if (!reduce) {
+  gsap.set(budsG.children, { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box' });
+  gsap.set(leavesG.children, { scale: 0, transformOrigin: '0% 50%', transformBox: 'fill-box' });
+}
+function revealSprig(){
+  segs.forEach((p, i) => {
+    const v = i < ip.seg ? 1 : (i === ip.seg && !ip.jumping ? ip.t : 0);
+    if (segMasks[i]) segMasks[i].style.strokeDashoffset = segLen[i] * (1 - v);
+    else wordWipe.setAttribute('width', v * (wordBox.width + 12));
+  });
+  blooms.forEach(b => {
+    if (b._on) return;
+    const s = +b.dataset.seg, t = +b.dataset.t;
+    if (s < ip.seg || (s === ip.seg && !ip.jumping && ip.t >= t)) {
+      b._on = true; gsap.to(b, { scale: 1, duration: .35, ease: 'back.out(3)' });
+    }
+  });
+}
+// SVG user-space point on a sprig segment -> client (screen) coordinates
+function sprigPoint(i, l){
+  const a = SEGP[i], n = a.length / 2;
+  const f = Math.max(0, Math.min(segLen[i], l)) / SEG_STEP, k = Math.min(n - 2, Math.floor(f)), t = f - k;
+  const x = a[2 * k] + (a[2 * k + 2] - a[2 * k]) * t, y = a[2 * k + 1] + (a[2 * k + 3] - a[2 * k + 1]) * t, m = CTM;
+  return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, k: Math.hypot(m.a, m.b) };
+}
+function introPose(){
+  const i = ip.seg;
+  if (ip.jumping) {
+    // needle lifts off the fabric and travels to the start of the next line
+    const from = i === 0 ? { x: innerWidth + 160, y: -280 } : sprigPoint(i - 1, segLen[i - 1]);
+    const to = sprigPoint(i, 0), e = ip.jump;
+    return { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e - Math.sin(e * Math.PI) * 50,
+             tx: to.x - from.x, ty: to.y - from.y, anchor: i === 0 ? to : from, lift: Math.sin(e * Math.PI), drawn: 0 };
+  }
+  const l = ip.t * segLen[i], p = sprigPoint(i, l), q = sprigPoint(i, l + 3), a = sprigPoint(i, l - 30 / p.k);
+  // over the word the tip bobs up and down; keep the needle's angle steady like a hand would
+  const [tx, ty] = segs[i] === wordRoute ? [.35, 1] : [q.x - p.x, q.y - p.y];
+  return { x: p.x, y: p.y, tx, ty, anchor: a, lift: 0, drawn: l * p.k };
+}
+// whole hero embroidery ≈ 4 s: fly-in, 3 stems, bow, word, hand-off to the page
+const JUMP = [.45, .18, .18, .18, .2], DRAW = [.42, .42, .42, .35, .85];
+const embroider = gsap.timeline({ delay: .3, paused: reduce, onUpdate: revealSprig });
+segs.forEach((p, i) => {
+  embroider.fromTo(ip, { jump: 0 }, { jump: 1, immediateRender: false, duration: JUMP[i], ease: i === 0 ? 'expo.out' : 'power2.inOut',
+    onStart: () => { ip.seg = i; ip.t = 0; ip.jumping = true; }, onComplete: () => { ip.jumping = false; } });
+  embroider.fromTo(ip, { t: 0 }, { t: 1, immediateRender: false, duration: DRAW[i], ease: p === wordRoute ? 'none' : 'power1.inOut' });
+});
+// brief pause, then the needle leaves the word and starts stitching the page
+embroider.to(ip, { handoff: 1, duration: .5, ease: 'power2.inOut', onComplete: () => { ip.active = false; } }, '+=.12');
+
+/* ---------------- section motions ---------------- */
+// gsap.matchMedia reverts everything (pin, transforms) when the breakpoint changes
+gsap.matchMedia().add('(min-width: 861px) and (prefers-reduced-motion: no-preference)', () => {
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  const colTween = gsap.to(track, { x: () => -dist(), ease: 'none',
+    scrollTrigger: { trigger: '.col-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true } });
+  // cards sway like fabric hanging on a line
+  gsap.utils.toArray('.card').forEach((c, i) => {
+    gsap.fromTo(c, { rotate: i % 2 ? 3 : -3, y: i % 2 ? 40 : -20 }, { rotate: i % 2 ? -2 : 2, y: 0, ease: 'none',
+      scrollTrigger: { trigger: c, containerAnimation: colTween, start: 'left right', end: 'right left', scrub: true } });
+  });
+});
+
+if (!reduce) {
+  gsap.from('.about .photo', { scale: .6, rotate: -25, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about', start: 'top 70%' } });
+  gsap.from('.about blockquote, .about p', { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.about', start: 'top 60%' } });
+
+  const bs = document.querySelector('[data-step="back"] .draw');
+  const bl = bs.getTotalLength();
+  bs.style.strokeDasharray = '0 ' + bl;
+  ScrollTrigger.create({ trigger: '.steps', start: 'top 75%', once: true, onEnter: () => {
+    // backstitch draws dash by dash
+    const o = { v: 0 };
+    gsap.to(o, { v: bl, duration: 1.6, ease: 'power1.inOut', onUpdate: () => {
+      const n = Math.floor(o.v / 18); let arr = [];
+      for (let i = 0; i < n; i++) arr.push(14, 4);
+      arr.push(Math.max(0, o.v - n * 18), bl);
+      bs.style.strokeDasharray = arr.join(' ');
+    }});
+    gsap.from('.knots circle', { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: .45, ease: 'back.out(4)', stagger: .05, delay: .3 });
+    gsap.utils.toArray('.daisy .draw').forEach((p, i) => { prepDraw(p); gsap.to(p, { strokeDashoffset: 0, duration: .5, delay: .6 + i * .1, ease: 'power2.out' }); });
+    gsap.from('.daisy .pop', { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: .6, delay: 1.6, ease: 'back.out(3)' });
+  }});
+  gsap.from('.steps li .n, .steps li h3, .steps li p', { y: 20, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out', scrollTrigger: { trigger: '.steps', start: 'top 75%' } });
+  gsap.from('footer .big', { rotate: -120, scale: .4, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: 'footer', start: 'top 75%' } });
+}
+
+/* ---------------- name embroidery ---------------- */
+const nameEls = ['name-ghost', 'name-fill', 'name-text'].map(id => document.getElementById(id));
+const wipe = document.getElementById('wipe-rect'), mini = document.getElementById('mini-needle');
+let threadColor = '#8C77B4';
+function stitchName(){
+  const v = (document.getElementById('name-in').value.trim() || 'Lola').slice(0, 14);
+  nameEls.forEach(t => t.textContent = v);
+  nameEls[1].setAttribute('fill', threadColor); nameEls[2].setAttribute('stroke', threadColor);
+  const fs = Math.min(190, 1500 / Math.max(3, v.length));
+  nameEls.forEach(t => t.setAttribute('font-size', fs));
+  const bb = nameEls[2].getBBox();
+  document.getElementById('order-name').textContent = `Pedir “${v}” bordado`;
+  gsap.killTweensOf([wipe, mini]);
+  if (reduce) { wipe.setAttribute('width', 1000); return; }
+  gsap.set(wipe, { attr: { x: bb.x - 10, width: 0 } });
+  const o = { w: 0 };
+  gsap.set(mini, { opacity: 1 });
+  gsap.to(o, { w: bb.width + 20, duration: Math.max(1.6, v.length * .35), ease: 'none', onUpdate: () => {
+    wipe.setAttribute('width', o.w);
+    const x = bb.x - 10 + o.w;
+    const y = bb.y + bb.height * (0.45 + 0.3 * Math.sin(o.w / 14));
+    mini.setAttribute('transform', `translate(${x} ${y}) rotate(${18 + Math.sin(o.w / 9) * 18})`);
+  }, onComplete: () => gsap.to(mini, { opacity: 0, duration: .4 }) });
+}
+document.getElementById('name-form').addEventListener('submit', e => { e.preventDefault(); stitchName(); });
+document.querySelectorAll('.swatches button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.swatches button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  threadColor = b.dataset.c; stitchName();
+}));
+document.fonts.ready.then(() => {
+  ScrollTrigger.create({ trigger: '.loom', start: 'top 65%', once: true, onEnter: stitchName });
+  if (reduce) stitchName();
+});
+
+/* ================= the travelling thread ================= */
+// The page stitch is sampled once into typed arrays and painted on a fixed 2D canvas,
+// only the part that is on screen. No SVG geometry queries happen per frame.
+const stitchCanvas = document.getElementById('stitch-canvas');
+const sctx = stitchCanvas.getContext('2d');
+const probe = document.getElementById('probe-path'); // hidden path used only to sample the curve
+const STEP = 4;
+let PX = new Float32Array(1), PY = new Float32Array(1), PYmax = new Float32Array(1), total = 1, startY = 0;
+let DPR = 1;
+
+function catmull(pts){
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+  }
+  return d;
+}
+function buildPath(){
+  const w = document.documentElement.clientWidth;
+  const mx = w < 700 ? 22 : Math.max(26, w * 0.035);
+  const sy = scrollY;
+  readSprigCTM();
+  // the page stitch starts where the hero embroidery ends: just past the word
+  const be = sprigPoint(segs.length - 1, 1e9);
+  startY = be.y + sy;
+  const pts = [[Math.min(w - mx, be.x + 34), startY + 6]];
+  let side = 1;
+  const secs = [...document.querySelectorAll('[data-stitch]')];
+  secs.forEach((s, i) => {
+    const r = s.getBoundingClientRect(), top = r.top + sy, h = r.height, bottom = top + h;
+    const x = side > 0 ? w - mx : mx;
+    if (i === 0) { pts.push([x, Math.max(startY + 120, top + h * .82)]); }
+    else if (s.tagName === 'FOOTER') {
+      // the last stitch comes in from the left and stops beside the logo, never on top of it
+      // measure the layout box, not the transformed one (the logo enters scaled down)
+      const big = s.querySelector('.big');
+      const lg = { width: big.clientWidth, height: big.clientHeight };
+      const lx = (w - lg.width) / 2, ly = top + parseFloat(getComputedStyle(s).paddingTop);
+      pts.push([mx, top + 30]);
+      const ex = Math.max(mx + 8, lx - 40);
+      pts.push([ex, ly + lg.height * .25]);
+      pts.push([ex, ly + lg.height * .7]); // arrives vertically, parked outside the ring
+      return;
+    }
+    else { pts.push([x, top + h * .18]); pts.push([x + (side > 0 ? -18 : 18), top + h * .62]); pts.push([x, top + h * .88]); }
+    side *= -1;
+    pts.push([w * (0.5 + (i % 2 ? .08 : -.08)), bottom]);
+  });
+  probe.setAttribute('d', catmull(pts));
+  total = probe.getTotalLength();
+  const n = Math.floor(total / STEP) + 2;
+  PX = new Float32Array(n); PY = new Float32Array(n); PYmax = new Float32Array(n);
+  let maxY = -1e9;
+  for (let i = 0; i < n; i++) {
+    const p = probe.getPointAtLength(Math.min(total, i * STEP));
+    PX[i] = p.x; PY[i] = p.y; maxY = Math.max(maxY, p.y); PYmax[i] = maxY;
+  }
+}
+// interpolated point on the sampled page path (document coordinates)
+function pathAt(l, out){
+  const f = Math.max(0, Math.min(total, l)) / STEP, i = Math.min(PX.length - 2, Math.floor(f)), t = f - i;
+  out.x = PX[i] + (PX[i + 1] - PX[i]) * t; out.y = PY[i] + (PY[i + 1] - PY[i]) * t;
+  return out;
+}
+function lengthAtY(y){
+  const n = PYmax.length;
+  if (n < 2 || y <= PYmax[0]) return 0;
+  if (y >= PYmax[n - 1]) return total;
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (PYmax[m] < y) lo = m; else hi = m; }
+  const t = (y - PYmax[lo]) / Math.max(1e-6, PYmax[hi] - PYmax[lo]);
+  return Math.min(total, (lo + t) * STEP);
+}
+function sizeStitchCanvas(){
+  DPR = Math.min(devicePixelRatio, 2);
+  stitchCanvas.width = innerWidth * DPR; stitchCanvas.height = innerHeight * DPR;
+}
+// paint the revealed part of the running stitch that is inside the viewport
+const STITCH_PASSES = [
+  { dx: 1.5, dy: 2.5, w: 4, c: 'rgba(46,36,51,.18)' },
+  { dx: 0, dy: 0, w: 3.6, c: '#8C77B4' },
+  { dx: -.6, dy: -.8, w: 1.1, c: 'rgba(255,255,255,.45)' },
+];
+function drawStitches(sy, upTo){
+  const vh = innerHeight;
+  sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  sctx.clearRect(0, 0, innerWidth, vh);
+  const last = Math.min(PX.length - 1, Math.floor(upTo / STEP));
+  if (last < 1) return;
+  sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+  sctx.setLineDash([16, 10]);
+  for (const pass of STITCH_PASSES) {
+    sctx.strokeStyle = pass.c; sctx.lineWidth = pass.w;
+    let open = false;
+    for (let i = 0; i <= last; i++) {
+      const y = PY[i] - sy;
+      const inView = y > -30 && y < vh + 30;
+      if (inView && !open) { sctx.beginPath(); sctx.lineDashOffset = i * STEP; sctx.moveTo(PX[i] + pass.dx, y + pass.dy); open = true; }
+      else if (inView) sctx.lineTo(PX[i] + pass.dx, y + pass.dy);
+      else if (open) { sctx.stroke(); open = false; }
+    }
+    if (open) sctx.stroke();
+  }
+}
+
+/* ---------------- three.js needle + physical thread ---------------- */
+const canvas = document.getElementById('needle-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 10, 6000);
+scene.add(new THREE.AmbientLight(0xfff4ea, .7));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-300, 500, 800); scene.add(key);
+
+function sizeCam(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.position.set(0, 0, (h / 2) / Math.tan(THREE.MathUtils.degToRad(15)));
+  camera.updateProjectionMatrix();
+  sizeStitchCanvas();
+}
+
+// needle: lathe shaft + stretched torus eye. Tip at origin, body along +Y.
+const needle = new THREE.Group();
+const steel = new THREE.MeshPhysicalMaterial({ color: 0xe9e6e2, metalness: 1, roughness: .16, clearcoat: 1, clearcoatRoughness: .1 });
+const prof = [new THREE.Vector2(0, 0)];
+for (let i = 1; i <= 10; i++) prof.push(new THREE.Vector2(2.9 * Math.pow(i / 10, .6), i * 4));
+prof.push(new THREE.Vector2(2.9, 196), new THREE.Vector2(2.4, 206), new THREE.Vector2(0, 207));
+needle.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 24), steel));
+const eye = new THREE.Mesh(new THREE.TorusGeometry(5.2, 2.1, 12, 32), steel);
+eye.scale.set(.62, 2.1, .75); eye.position.y = 216;
+needle.add(eye);
+// shadow clone painted on the fabric
+const shadowMat = new THREE.MeshBasicMaterial({ color: 0x2e2433, transparent: true, opacity: .14, depthWrite: false });
+const shadow = needle.clone(true); shadow.traverse(o => { if (o.isMesh) o.material = shadowMat; });
+scene.add(shadow); scene.add(needle);
+
+// thread: verlet rope in flat typed arrays, drawn as a camera-facing ribbon whose
+// buffers are allocated once (lighter edges/darker rim fake a round thread)
+const N = 40;
+const rpx = new Float32Array(N), rpy = new Float32Array(N), rox = new Float32Array(N), roy = new Float32Array(N);
+const rpos = new Float32Array(N * 3 * 3), rcol = new Float32Array(N * 3 * 3);
+const cEdge = new THREE.Color('#5E4A80'), cMid = new THREE.Color('#C3B5E0');
+for (let i = 0; i < N; i++) {
+  [cEdge, cMid, cEdge].forEach((c, k) => { const o = (i * 3 + k) * 3; rcol[o] = c.r; rcol[o + 1] = c.g; rcol[o + 2] = c.b; });
+}
+const ridx = [];
+for (let i = 0; i < N - 1; i++) for (let k = 0; k < 2; k++) {
+  const a = i * 3 + k, b = (i + 1) * 3 + k;
+  ridx.push(a, b, a + 1, a + 1, b, b + 1);
+}
+const ribbonGeo = new THREE.BufferGeometry();
+ribbonGeo.setAttribute('position', new THREE.BufferAttribute(rpos, 3).setUsage(THREE.DynamicDrawUsage));
+ribbonGeo.setAttribute('color', new THREE.BufferAttribute(rcol, 3));
+ribbonGeo.setIndex(ridx);
+const ribbon = new THREE.Mesh(ribbonGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, toneMapped: false }));
+ribbon.frustumCulled = false;
+scene.add(ribbon);
+let ropeInit = false;
+
+const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; }, { passive: true });
+
+let curL = 0, prevL = 0, clock = 0;
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+const tmpA = new THREE.Vector3(), q1 = { x: 0, y: 0 }, q2 = { x: 0, y: 0 }, q3 = { x: 0, y: 0 };
+
+function frame(){
+  clock += 1 / 60;
+  const vh = innerHeight, sy = scrollY;
+  if (reduce) { drawStitches(sy, total); return; }
+  // scrolling during the hero embroidery fast-forwards it instead of cutting it
+  if (ip.active && sy > 40 && embroider.timeScale() < 4) embroider.timeScale(6);
+  const targetL = ip.active ? 0 : lengthAtY(sy + vh * 0.52);
+  curL += (targetL - curL) * 0.12;
+  const speed = curL - prevL; prevL = curL;
+  drawStitches(sy, curL);
+
+  // ---- pose A: travelling down the page along the running stitch
+  const pt = pathAt(curL, q1), ahead = pathAt(curL + 3, q2), bpS = pathAt(curL - 34, q3);
+  const hero = Math.max(0, 1 - curL / 260);
+  mouse.sx += (mouse.x - mouse.sx) * .06; mouse.sy += (mouse.y - mouse.sy) * .06;
+  const phaseS = curL / 26 * Math.PI * 2;
+  const end = Math.max(0, Math.min(1, (curL - (total - 120)) / 120)); // settle down at the very end
+  const S = {
+    x: pt.x + hero * (mouse.sx * 50 + Math.sin(clock * 1.3) * 4),
+    y: pt.y - sy + hero * (mouse.sy * 30 + Math.cos(clock * 1.1) * 6 - 14),
+    d: norm(ahead.x - pt.x || .001, ahead.y - pt.y || 1),
+    rx: Math.sin(phaseS) * .55 * (1 - hero) * (1 - end) + hero * (.3 + mouse.sy * .4),
+    ry: hero * (Math.sin(clock * .8) * .6 + mouse.sx),
+    z: Math.cos(phaseS) * 14 * (1 - hero) * (1 - end) + 30,
+    ax: bpS.x, ay: bpS.y - sy + (curL < 34 ? 6 : 0),
+  };
+  // ---- pose B: stitching the logo sprig in the hero
+  let P = S;
+  if (ip.active) {
+    readSprigCTM();
+    const I = introPose(), phaseI = I.drawn / 22 * Math.PI * 2, w = ip.handoff;
+    const dI = norm(I.tx, I.ty);
+    P = {
+      x: lerp(I.x, S.x, w), y: lerp(I.y, S.y, w),
+      d: norm(lerp(dI[0], S.d[0], w), lerp(dI[1], S.d[1], w)),
+      rx: lerp(Math.sin(phaseI) * .6 * (1 - I.lift) - I.lift * .35, S.rx, w),
+      ry: S.ry * w,
+      z: lerp(Math.cos(phaseI) * 16 * (1 - I.lift) + 30 + I.lift * 70, S.z, w),
+      ax: lerp(I.anchor.x, S.ax, w), ay: lerp(I.anchor.y, S.ay, w),
+    };
+  }
+
+  const tx = P.x - innerWidth / 2, ty = -(P.y - vh / 2);
+  needle.position.set(tx, ty, P.z); // z: dips in and out of the fabric between stitches
+  needle.rotation.set(0, 0, 0);
+  needle.rotation.z = Math.atan2(P.d[0], P.d[1]); // local -Y (the tip) points along the travel direction
+  needle.rotateX(P.rx);
+  needle.rotateY(P.ry);
+  const sc = Math.min(1, Math.max(.45, innerWidth / 1400)) * 1.35;
+  needle.scale.setScalar(sc);
+  shadow.position.set(tx + 14 * sc, ty - 18 * sc, -40);
+  shadow.rotation.copy(needle.rotation); shadow.scale.copy(needle.scale);
+
+  // thread: from the needle eye back to the last stitch
+  needle.updateMatrixWorld();
+  tmpA.set(0, 214, 0).applyMatrix4(needle.matrixWorld);
+  const Ax = tmpA.x, Ay = tmpA.y, Az = tmpA.z;
+  const Bx = P.ax - innerWidth / 2, By = -(P.ay - vh / 2), Bz = 4;
+  const len = Math.hypot(Ax - Bx, Ay - By) + 150 + Math.min(120, Math.abs(speed) * 6);
+  const seg = len / (N - 1);
+  if (!ropeInit) { for (let i = 0; i < N; i++) { const t = i / (N - 1); rpx[i] = rox[i] = lerp(Ax, Bx, t); rpy[i] = roy[i] = lerp(Ay, By, t); } ropeInit = true; }
+  const gx = mouse.sx * .3, gy = -.55;
+  for (let i = 1; i < N - 1; i++) {
+    const vx = (rpx[i] - rox[i]) * .965, vy = (rpy[i] - roy[i]) * .965;
+    rox[i] = rpx[i]; roy[i] = rpy[i];
+    rpx[i] += vx + gx; rpy[i] += vy + gy;
+  }
+  for (let it = 0; it < 14; it++) {
+    rpx[0] = Ax; rpy[0] = Ay; rpx[N - 1] = Bx; rpy[N - 1] = By;
+    for (let i = 0; i < N - 1; i++) {
+      const dx = rpx[i + 1] - rpx[i], dy = rpy[i + 1] - rpy[i];
+      const dist = Math.hypot(dx, dy) || 1e-4, k = (dist - seg) / dist * .5;
+      if (i !== 0) { rpx[i] += dx * k; rpy[i] += dy * k; }
+      if (i + 1 !== N - 1) { rpx[i + 1] -= dx * k; rpy[i + 1] -= dy * k; }
+    }
+  }
+  // ribbon vertices: edge / centre / edge across the thread
+  const hw = 2.1 * sc;
+  for (let i = 0; i < N; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1);
+    const [nx, ny] = norm(-(rpy[b] - rpy[a]), rpx[b] - rpx[a]);
+    const z = lerp(Az, Bz, i / (N - 1));
+    const o = i * 9;
+    rpos[o] = rpx[i] + nx * hw; rpos[o + 1] = rpy[i] + ny * hw; rpos[o + 2] = z - hw * .6;
+    rpos[o + 3] = rpx[i];       rpos[o + 4] = rpy[i];       rpos[o + 5] = z;
+    rpos[o + 6] = rpx[i] - nx * hw; rpos[o + 7] = rpy[i] - ny * hw; rpos[o + 8] = z - hw * .6;
+  }
+  ribbonGeo.attributes.position.needsUpdate = true;
+
+  renderer.render(scene, camera);
+}
+
+/* ---------------- boot ---------------- */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+function rebuild(){ sizeCam(); buildPath(); }
+ScrollTrigger.addEventListener('refresh', rebuild);
+addEventListener('resize', () => ScrollTrigger.refresh());
+Promise.all([document.fonts.ready, new Promise(r => addEventListener('load', r))]).then(() => ScrollTrigger.refresh());
+rebuild();
+gsap.ticker.add(() => { try { frame(); } catch (err) { window.__err = String(err.stack || err); } });
+</script>
+</body>
+</html>
